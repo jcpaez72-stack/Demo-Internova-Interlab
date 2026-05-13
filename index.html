@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#075E54">
+<title>InterNOVA · Demo Kickoff · WDB / 593IA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{
+  --g1:#064E47;--g2:#075E54;--g3:#128C7E;
+  --wa:#25D366;--wam:#DCF8C6;
+  --chat:#E5DDD5;--f:'Plus Jakarta Sans',sans-serif;--m:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#111827;font-family:var(--f)}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#042F2A,#064E47 50%,#0A7A6C);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;transition:opacity .5s;overflow-y:auto}
+#intro.hide{opacity:0;pointer-events:none}
+.il{width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#075E54,#25D366);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:14px;box-shadow:0 0 0 1px rgba(37,211,102,.3),0 8px 40px rgba(37,211,102,.3)}
+.ibr{color:rgba(255,255,255,.4);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.itr{color:#fff;font-size:30px;font-weight:800;letter-spacing:-1.5px;text-align:center;margin-bottom:4px}
+.isu{color:rgba(255,255,255,.5);font-size:12px;text-align:center;margin-bottom:18px;line-height:1.6}
+.igr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px;width:100%;max-width:400px}
+.icd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 11px;display:flex;align-items:flex-start;gap:7px}
+.iico{font-size:16px;flex-shrink:0}
+.itx{font-size:10px;color:rgba(255,255,255,.75);font-weight:500;line-height:1.3}
+.itg{font-size:9px;color:var(--wa);font-weight:700;letter-spacing:.3px;display:block;margin-top:2px}
+.ibt{background:var(--wa);color:#fff;border:none;border-radius:16px;padding:14px 0;font-size:15px;font-weight:800;cursor:pointer;width:100%;max-width:360px;font-family:var(--f);box-shadow:0 8px 28px rgba(37,211,102,.4);transition:transform .15s}
+.ibt:active{transform:scale(.97)}
+.icr{margin-top:16px;text-align:center}
+.icr-n{color:rgba(255,255,255,.75);font-size:12px;font-weight:700}
+.icr-r{color:rgba(255,255,255,.35);font-size:10px;margin-top:2px}
+.icr-t{color:var(--wa);font-size:10px;font-weight:700;margin-top:2px;letter-spacing:.5px}
+
+/* MAIN */
+#main{display:none;flex-direction:column;background:#111827}
+#main.show{display:flex}
+@supports (-webkit-touch-callout:none){
+  #main.show{height:-webkit-fill-available}
+}
+
+/* TOPBAR */
+.topbar{background:var(--g2);flex-shrink:0}
+.tb1{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#128C7E,#25D366);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.tbn{color:#fff;font-size:14px;font-weight:700}
+.tbs{color:rgba(255,255,255,.55);font-size:9px;margin-top:1px}
+.tbbg{margin-left:auto;background:rgba(37,211,102,.2);border:1px solid rgba(37,211,102,.4);border-radius:6px;padding:3px 8px;color:#4ADE80;font-size:9px;font-weight:800;letter-spacing:.5px;flex-shrink:0}
+.ctx{background:rgba(0,0,0,.2);padding:4px 12px;display:flex;align-items:center;gap:5px}
+.ctxd{width:5px;height:5px;border-radius:50%;background:#4ADE80;animation:pu 2s infinite;flex-shrink:0}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.25}}
+.ctxl{font-size:9px;color:rgba(255,255,255,.35);font-weight:700;letter-spacing:.5px}
+.ctxv{font-size:9px;color:#4ADE80;font-weight:700;margin-left:auto;max-width:72%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{background:rgba(0,0,0,.15);padding:4px 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:4px 9px;font-size:9px;color:rgba(255,255,255,.55);font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s;font-family:var(--f)}
+.tab.on{background:var(--wa);border-color:var(--wa);color:#fff}
+
+/* CHAT */
+.chat{flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:5px;background:var(--chat);-webkit-overflow-scrolling:touch}
+.dp{align-self:center;background:rgba(0,0,0,.12);border-radius:10px;padding:3px 12px;font-size:10px;color:#666}
+.sm{align-self:center;background:rgba(7,94,84,.1);border:1px solid rgba(7,94,84,.18);border-radius:10px;padding:5px 12px;font-size:10px;color:var(--g2);font-weight:600;text-align:center;max-width:94%;line-height:1.5}
+.b{max-width:85%;border-radius:13px;padding:9px 12px;font-size:13px;line-height:1.6;word-break:break-word}
+.b.bot{background:#fff;align-self:flex-start;border-top-left-radius:3px;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.b.usr{background:var(--wam);align-self:flex-end;border-top-right-radius:3px;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.bt{font-size:9px;color:#999;margin-top:4px;text-align:right}
+.b.bot .bt{text-align:left}
+.lvl{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:700;padding:2px 6px;border-radius:5px;margin-top:5px;border:.5px solid;font-family:var(--m)}
+.nlu{background:#EDE9FE;color:#7C3AED;border-color:#7C3AED}
+.api{background:#D1FAE5;color:#065F46;border-color:#065F46}
+.ia{background:#FEF3C7;color:#92400E;border-color:#92400E}
+.hum{background:#FEE2E2;color:#991B1B;border-color:#991B1B}
+.wa2{background:#E7F8EE;color:#075E54;border-color:#075E54}
+
+/* PANEL ASESOR */
+.apanel{align-self:flex-start;max-width:92%;background:linear-gradient(135deg,#1E1B4B,#312E81);border-radius:13px;border-top-left-radius:3px;padding:12px 14px;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.aptit{color:#A5B4FC;font-size:10px;font-weight:800;letter-spacing:.5px;margin-bottom:8px}
+.apr{display:flex;justify-content:space-between;margin-bottom:4px}
+.apk{color:rgba(255,255,255,.45);font-size:10px}
+.apv{color:#fff;font-size:10px;font-weight:700;text-align:right;max-width:65%}
+.apnote{color:rgba(255,255,255,.35);font-size:9px;margin-top:7px;border-top:1px solid rgba(255,255,255,.1);padding-top:7px;font-style:italic;line-height:1.5}
+
+/* COTIZACIÓN CARD */
+.ccard{align-self:flex-start;max-width:92%;background:#fff;border-radius:13px;border-top-left-radius:3px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.cch{background:linear-gradient(135deg,var(--g1),var(--g2));padding:11px 14px}
+.ccht{color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px}
+.cchs{color:rgba(255,255,255,.55);font-size:9px;margin-top:1px}
+.ccb{padding:11px 14px}
+.ccrow{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f5f5f5}
+.ccrow:last-child{border:none}
+.ccn{font-size:12px;color:#111;font-weight:600}
+.ccc{font-size:9px;color:#999;font-family:var(--m);margin-top:1px}
+.ccp{font-size:10px;color:#666;margin-top:2px;line-height:1.4}
+.ccpv{font-size:14px;font-weight:800;color:#065F46;text-align:right}
+.ccps{font-size:10px;color:#059669;font-weight:600;text-align:right;margin-top:1px}
+.cctot{background:#F0FDF4;border-radius:9px;padding:9px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.cctl{font-size:11px;font-weight:700;color:#065F46}
+.cctv{font-size:19px;font-weight:800;color:#065F46}
+.ccod{background:var(--g2);border-radius:7px;padding:7px 12px;margin-top:8px;font-family:var(--m);font-size:11px;color:#fff;font-weight:700;text-align:center;letter-spacing:1px}
+.ccnote{font-size:9px;color:#666;margin-top:7px;padding:7px;background:#FFFBEB;border-radius:7px;border-left:3px solid #F59E0B;line-height:1.5}
+
+/* IBAR */
+.ibar{background:#F0EAE0;padding:5px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));flex-shrink:0;border-top:1px solid rgba(0,0,0,.07)}
+.irow{display:flex;align-items:center;gap:7px;max-width:600px;margin:0 auto}
+.ihnt{text-align:center;font-size:9px;color:#aaa;margin-top:3px;font-family:var(--f)}
+.inxt{flex:1;background:var(--wa);color:#fff;border:none;border-radius:22px;padding:12px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--f);box-shadow:0 3px 10px rgba(37,211,102,.4);transition:transform .15s}
+.inxt:active{transform:scale(.97)}
+.inxt:disabled{background:#bbb;box-shadow:none;cursor:default}
+.irst{background:rgba(7,94,84,.1);border:1.5px solid rgba(7,94,84,.25);color:var(--g2);border-radius:22px;padding:12px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--f);white-space:nowrap}
+.irst:active{background:rgba(7,94,84,.2)}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="il">🔬</div>
+  <div class="ibr">WDB / 593IA</div>
+  <div class="itr">InterNOVA</div>
+  <div class="isu">Agente Conversacional · INTERLAB S.A.<br>Demo Kickoff · Mayo 2026 · Powered by Jelou</div>
+  <div class="igr">
+    <div class="icd"><div class="iico">📋</div><div class="itx">15 flujos conversacionales<span class="itg">Diseñados por INTERLAB · Arquitectura WDB</span></div></div>
+    <div class="icd"><div class="iico">🧠</div><div class="itx">NLU + Contexto acumulado<span class="itg">El agente no repite preguntas</span></div></div>
+    <div class="icd"><div class="iico">👤</div><div class="itx">Escalado con contexto completo<span class="itg">El asesor recibe todo · Jelou</span></div></div>
+    <div class="icd"><div class="iico">📜</div><div class="itx">PDP obligatorio al inicio<span class="itg">Normativa ecuatoriana de datos</span></div></div>
+    <div class="icd"><div class="iico">🏙️</div><div class="itx">8 ciudades · 36 sucursales<span class="itg">GYE · Quito · Cuenca · +5</span></div></div>
+    <div class="icd"><div class="iico">⚡</div><div class="itx">3 flujos 100% automatizados<span class="itg">F4 · F10 · F14 sin asesor</span></div></div>
+  </div>
+  <button class="ibt" onclick="startApp()">Iniciar demo ▶</button>
+  <div class="icr">
+    <div class="icr-n">Juan Carlos Páez · WDB / 593IA</div>
+    <div class="icr-r">Arquitectura de proyectos sobre tecnología</div>
+    <div class="icr-t">JELOU Platform Partner · 593IA</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="topbar">
+    <div class="tb1">
+      <div class="av">IN</div>
+      <div style="flex:1"><div class="tbn">InterNOVA ✓</div><div class="tbs" id="bst">Agente conversacional · INTERLAB S.A. · Jelou</div></div>
+      <div class="tbbg">DEMO WDB</div>
+    </div>
+    <div class="ctx">
+      <div class="ctxd"></div>
+      <div class="ctxl">CONTEXTO JELOU</div>
+      <div class="ctxv" id="ctx">Sesión vacía</div>
+    </div>
+    <div class="tabs" id="tabbar"></div>
+  </div>
+  <div class="chat" id="chat"></div>
+  <div class="ibar">
+    <div class="irow">
+      <button class="irst" onclick="runScene(currentScene)">↺ Reiniciar</button>
+      <button class="inxt" id="nxtbtn" onclick="nextStep()">▶ Siguiente paso</button>
+    </div>
+    <div class="ihnt" id="hint">Presiona Siguiente paso para avanzar</div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// iOS fix
+function fixH(){
+  var m=document.getElementById('main');
+  if(m&&m.classList.contains('show')) m.style.height=window.innerHeight+'px';
+}
+window.addEventListener('resize',fixH);
+window.addEventListener('orientationchange',function(){setTimeout(fixH,300);});
+
+var currentScene=0, stepIdx=0;
+function ts(){var n=new Date();return n.getHours()+':'+('0'+n.getMinutes()).slice(-2);}
+function scrollDn(){var c=document.getElementById('chat');setTimeout(function(){c.scrollTop=c.scrollHeight+999;},60);}
+function setCtx(t){document.getElementById('ctx').textContent=t;}
+function setHint(t){document.getElementById('hint').textContent=t;}
+
+// ── RENDER HELPERS ───────────────────────────────────────────
+function addBot(html,tag,lvl,noTS){
+  var c=document.getElementById('chat');
+  var d=document.createElement('div'); d.className='b bot';
+  var em={api:'⚡',ia:'🤖',wa2:'⚡',hum:'👤',nlu:'🧠'}[lvl]||'🧠';
+  d.innerHTML=html+(noTS?'':'<br><span class="lvl '+lvl+'">'+em+' '+tag+'</span><div class="bt">'+ts()+'</div>');
+  c.appendChild(d); scrollDn();
+}
+function addUsr(t){
+  var c=document.getElementById('chat');
+  var d=document.createElement('div'); d.className='b usr';
+  d.innerHTML=t.replace(/\n/g,'<br>')+'<div class="bt">'+ts()+' ✓✓</div>';
+  c.appendChild(d); scrollDn();
+}
+function addSys(t){
+  var c=document.getElementById('chat');
+  var d=document.createElement('div'); d.className='sm';
+  d.innerHTML=t; c.appendChild(d); scrollDn();
+}
+function addDp(t){
+  var c=document.getElementById('chat');
+  var d=document.createElement('div'); d.className='dp';
+  d.textContent=t; c.appendChild(d); scrollDn();
+}
+
+// Panel asesor — contexto completo transferido
+function addAsesor(datos){
+  var c=document.getElementById('chat');
+  var p=document.createElement('div'); p.className='apanel';
+  var rows=datos.map(function(r){
+    return '<div class="apr"><span class="apk">'+r[0]+'</span><span class="apv">'+r[1]+'</span></div>';
+  }).join('');
+  p.innerHTML='<div class="aptit">⚡ CONTEXTO TRANSFERIDO AL ASESOR — Jelou</div>'+rows
+    +'<div class="apnote">El asesor recibe el historial completo. El usuario <strong style="color:#A5B4FC">no repite ningún dato</strong> que ya proporcionó.</div>';
+  c.appendChild(p); scrollDn();
+}
+
+// Cotización card
+function addCot(exams,ciudad,cliente,seguro){
+  var cod='COT-2026-'+Math.floor(1000+Math.random()*9000);
+  var aseg=seguro&&seguro!=='sin';
+  var tot=0; var rows='';
+  exams.forEach(function(ex){
+    var ps=aseg?parseFloat((ex.p*0.80).toFixed(2)):ex.p;
+    tot+=ps;
+    rows+='<div class="ccrow"><div><div class="ccn">'+ex.n+'</div>'
+      +'<div class="ccc">'+ex.cod+'</div>'
+      +'<div class="ccp">'+ex.prep+'</div>'
+      +'<div class="ccp">⏱ '+ex.t+'</div></div>'
+      +'<div><div class="ccpv">$'+ex.p.toFixed(2)+'</div>'
+      +(aseg?'<div class="ccps">$'+ps.toFixed(2)+' c/'+seguro+'</div>':'')
+      +'</div></div>';
+  });
+  var sedes=ciudad==='Guayaquil'?'Matriz (24/7) · Interhospital · Urdesa':'Sede principal '+ciudad;
+  var c=document.getElementById('chat');
+  var el=document.createElement('div'); el.className='ccard';
+  el.innerHTML='<div class="cch"><div class="ccht">🔬 COTIZACIÓN INTERLAB</div>'
+    +'<div class="cchs">'+ciudad+' · '+cliente+(aseg?' · Seguro '+seguro:'')+'</div></div>'
+    +'<div class="ccb">'+rows
+    +'<div class="cctot"><span class="cctl">TOTAL'+(aseg?' CON '+seguro.toUpperCase():'')+'</span>'
+    +'<span class="cctv">$'+tot.toFixed(2)+'</span></div>'
+    +'<div class="ccod">📄 CÓDIGO: '+cod+'</div>'
+    +'<div class="ccnote">✅ Precio '+(aseg?'con seguro '+seguro+' (20% dto.)':'particular sin seguro')+' en '+ciudad
+    +' · Tarifa vigente '+new Date().toLocaleDateString('es-EC')
+    +' · Sedes: '+sedes+'<br>Presente este código en ventanilla para agilizar su atención.</div>'
+    +'<div class="bt">'+ts()+'</div>'
+    +'</div>';
+  c.appendChild(el); scrollDn();
+}
+
+// ── CATÁLOGO ─────────────────────────────────────────────────
+var EX={
+  glucosa:   {n:'Glucosa en ayunas',          cod:'GLUA',   p:8.50,  prep:'Ayuno de 8 horas. Puede tomar agua.',     t:'4 horas hábiles'},
+  hemograma: {n:'Hemograma completo',          cod:'HEM',    p:9.50,  prep:'Ayuno de 4 horas mínimo.',               t:'4 horas hábiles'},
+  tsh:       {n:'TSH (hormona tiroidea)',       cod:'TSH',    p:12.00, prep:'No requiere ayuno.',                     t:'24 horas hábiles'},
+  t4libre:   {n:'T4 Libre',                    cod:'T4L',    p:11.00, prep:'No requiere ayuno.',                     t:'24 horas hábiles'},
+  lipidico:  {n:'Perfil lipídico completo',    cod:'LIPI',   p:18.00, prep:'Ayuno de 12 horas.',                     t:'6 horas hábiles'},
+  creatinina:{n:'Creatinina',                  cod:'CREA',   p:7.00,  prep:'No requiere ayuno especial.',            t:'4 horas hábiles'},
+  urea:      {n:'Urea / BUN',                  cod:'UREA',   p:7.00,  prep:'No requiere ayuno especial.',            t:'4 horas hábiles'},
+  orina:     {n:'Examen general de orina',     cod:'EGO',    p:6.50,  prep:'Primera orina de la mañana, recipiente limpio.',t:'4 horas hábiles'},
+  vih:       {n:'VIH (anticuerpos)',            cod:'VIH',    p:15.00, prep:'No requiere ayuno.',                     t:'24 horas hábiles'},
+  hepaticob: {n:'Hepatitis B (HBsAg)',          cod:'HEBSAG', p:14.00, prep:'No requiere ayuno.',                     t:'24 horas hábiles'},
+  hba1c:     {n:'Hemoglobina glicosilada HbA1c',cod:'HBA1C', p:14.00, prep:'No requiere ayuno.',                     t:'8 horas hábiles'},
+  colesterol:{n:'Colesterol total',             cod:'COL',    p:8.00,  prep:'Ayuno de 12 horas.',                    t:'4 horas hábiles'},
+};
+
+// ── MENSAJE PDP — obligatorio por normativa ───────────────────
+var MSG_PDP = 'Buenos días 👋 Bienvenido a Interlab, estoy aquí para ayudarle con información sobre nuestros servicios.'
+  +'<br><br>🔐 <strong>Protección de sus datos personales</strong><br>'
+  +'En el siguiente enlace puede revisar nuestra Política de Protección de Datos Personales:<br>'
+  +'👉 <span style="color:#075E54;text-decoration:underline">interlab.com.ec/proteccióndatos.html</span>'
+  +'<br><br>Al continuar en este chat, usted confirma que ha leído y acepta nuestra política de tratamiento de datos personales y brinda su consentimiento expreso para el uso responsable y seguro de su información 🔒';
+
+// ── MENSAJE CIERRE INSTITUCIONAL ─────────────────────────────
+var MSG_CIERRE = 'Ha sido un gusto atenderle. Recuerde que en Interlab estamos siempre disponibles para usted.'
+  +'<br><br>📍 <strong>Múltiples sedes:</strong> Guayaquil │ Quito │ Cuenca │ Portoviejo │ Manta │ Machala │ Milagro │ Quevedo'
+  +'<br>⏰ <strong>Atención 24/7:</strong> Guayaquil │ Machala │ Portoviejo'
+  +'<br><br>¡Que tenga un excelente día. Hasta pronto! 👋';
+
+// ── ESCENARIOS ───────────────────────────────────────────────
+var SCENES=[
+
+// F1-A: COTIZACIÓN PARTICULAR SIN SEGURO
+{id:'F1',lbl:'F1 · Cotización',ctx:'F1 · GYE · Particular · Sin seguro',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('InterNOVA · 15 flujos · NLU + Contexto acumulado · Jelou');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana protección de datos','nlu');}},
+  {fn:function(){addUsr('cuánto cuesta una glucosa');}},
+  {fn:function(){addBot('Con gusto le ayudo. ¿Para brindarle la información correcta, para qué ciudad necesita la cotización?<br><br>Guayaquil │ Quito │ Cuenca │ Portoviejo │ Manta │ Machala │ Milagro │ Quevedo','NLU → COTIZAR · PASO 0A · esperando ciudad · Jelou','nlu');}},
+  {fn:function(){addUsr('Guayaquil');}},
+  {fn:function(){addBot('Perfecto. Para darle el precio correcto, ¿esta consulta la realiza a título personal o en nombre de una empresa, clínica o laboratorio?','NLU → COTIZAR · PASO 0B · ciudad: Guayaquil · Jelou','nlu');}},
+  {fn:function(){addUsr('personal, para mí');}},
+  {fn:function(){addBot('¿Cuenta con algún seguro médico privado para esta atención?<br><br>SALUD │ MEDEC │ BMI │ IMED<br><em style="color:#888;font-size:11px">O indíqueme el nombre de su aseguradora.</em>','NLU → COTIZAR · Rama A particular · Situación A-1 · Jelou','nlu');}},
+  {fn:function(){addUsr('no tengo seguro');}},
+  {fn:function(){addBot('¿Qué exámenes necesita cotizar?<br><br>Puede enviarnos la información de cualquiera de estas formas:<br>• Una foto o PDF de su orden médica<br>• Un audio describiendo los exámenes<br>• El nombre del examen en texto','NLU → COTIZAR · Situación C-2 · sin seguro · Jelou','nlu');}},
+  {fn:function(){addUsr('glucosa en ayunas');}},
+  {fn:function(){
+    addCot([EX.glucosa],'Guayaquil','Particular',null);
+    setHint('✅ F1 completo. Cotización con código. Presiona Reiniciar para ver otro flujo.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F1-B: COTIZACIÓN CON SEGURO BMI
+{id:'F1b',lbl:'F1 · Con seguro',ctx:'F1 · Quito · Particular · BMI',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F1 — Cotización con seguro médico · Rama A-2a');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('quiero cotizar exámenes para Quito');}},
+  {fn:function(){addBot('Perfecto. Para darle el precio correcto, ¿esta consulta la realiza a título personal o en nombre de una empresa, clínica o laboratorio?','NLU → COTIZAR · ciudad: Quito · PASO 0B · Jelou','nlu');}},
+  {fn:function(){addUsr('es personal');}},
+  {fn:function(){addBot('¿Cuenta con algún seguro médico privado para esta atención?<br><br>SALUD │ MEDEC │ BMI │ IMED<br><em style="color:#888;font-size:11px">O indíqueme el nombre de su aseguradora.</em>','NLU → COTIZAR · Rama A · Situación A-1 · Jelou','nlu');}},
+  {fn:function(){addUsr('tengo seguro BMI');}},
+  {fn:function(){addBot('Para verificar su cobertura con BMI necesito el número de cédula del paciente.','NLU → COTIZAR · Situación A-2b · cédula para validar seguro · Jelou','nlu');}},
+  {fn:function(){addUsr('1712345678');}},
+  {fn:function(){addBot('¿Qué exámenes necesita cotizar?<br><br>Puede enviarnos:<br>• Una foto de su orden médica<br>• El nombre del examen en texto','NLU → COTIZAR · BMI validado · cedula registrada · Jelou','nlu');}},
+  {fn:function(){addUsr('hemograma completo y TSH');}},
+  {fn:function(){
+    addCot([EX.hemograma,EX.tsh],'Quito','Particular','BMI');
+    setHint('✅ F1 con seguro BMI — 20% descuento aplicado automáticamente.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F1-C: CONVENIO / LABORATORIO
+{id:'F1c',lbl:'F1 · Convenio',ctx:'F1 · GYE · Convenio · Lab. Santa Ana',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F1 — Cotización convenio / laboratorio referido · Rama B');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('necesito cotizar para nuestro laboratorio');}},
+  {fn:function(){addBot('Con gusto. ¿Para brindarle la información correcta, para qué ciudad necesita la cotización?<br><br>Guayaquil │ Quito │ Cuenca │ Portoviejo │ Manta │ Machala │ Milagro │ Quevedo','NLU → COTIZAR · PASO 0A · Jelou','nlu');}},
+  {fn:function(){addUsr('Guayaquil');}},
+  {fn:function(){addBot('Perfecto. Para darle el precio correcto, ¿esta consulta la realiza a título personal o en nombre de una empresa, clínica o laboratorio?','NLU → COTIZAR · PASO 0B · Jelou','nlu');}},
+  {fn:function(){addUsr('somos un laboratorio referido');}},
+  {fn:function(){addBot('Con gusto le ayudo con la cotización. Para verificar su información, ¿podría indicarme el número de convenio, el número de laboratorio o el RUC de su empresa?','NLU → COTIZAR · Rama B · Situación B-1 · Jelou','nlu');}},
+  {fn:function(){addUsr('laboratorio 4821');}},
+  {fn:function(){addBot('Bienvenido, Lab. Clínico Santa Ana. Su convenio está activo.<br><br>¿Qué exámenes desea cotizar? Puede enviarnos la lista en texto, imagen, PDF o audio.','NLU → COTIZAR · Situación B-2a · convenio validado · escalando asesor · Jelou','nlu');}},
+  {fn:function(){addUsr('glucosa, hemograma y perfil lipídico');}},
+  {fn:function(){
+    addBot('Recibido. Su solicitud de cotización está siendo procesada por nuestro equipo.<br><br>Le enviaremos la cotización formal con tarifa de convenio en breve.','NLU → COTIZAR · Rama B · escalando asesor con contexto · Jelou','api');
+    addAsesor([
+      ['Flujo','F1 — Cotización convenio'],
+      ['Ciudad','Guayaquil'],
+      ['Tipo','Convenio / Lab. referido'],
+      ['Lab./Convenio','Lab. Clínico Santa Ana · #4821'],
+      ['Exámenes','Glucosa · Hemograma · Perfil lipídico'],
+    ]);
+    setHint('✅ F1 Convenio — asesor recibe contexto completo. Usuario no repite nada.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F2: ESTADO DE RESULTADOS
+{id:'F2',lbl:'F2 · Resultados',ctx:'F2 · GYE · Particular · Resultados vía web',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F2 — Estado de Resultados · Fase inicial: link web, NO PDF directo');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('quiero ver mis resultados');}},
+  {fn:function(){addBot('Con mucho gusto le ayudo a verificar el estado de sus resultados.<br><br>¿En qué ciudad se realizó sus exámenes?<br><br>Guayaquil │ Quito │ Cuenca │ Portoviejo │ Manta │ Machala │ Milagro │ Quevedo','NLU → RESULTADOS · PASO 0 · esperando ciudad · Jelou','nlu');}},
+  {fn:function(){addUsr('Guayaquil');}},
+  {fn:function(){addBot('¿Esta consulta es personal o en nombre de un laboratorio o convenio?','NLU → RESULTADOS · ciudad: Guayaquil · tipo de cliente · Jelou','nlu');}},
+  {fn:function(){addUsr('es personal, soy paciente');}},
+  {fn:function(){addBot('Para consultar el estado de sus resultados necesito:<br><br>• Número de orden o código del examen<br><br>Si no dispone de este número me podría ayudar con:<br>• Número de cédula del paciente<br>• Fecha del examen que desea consultar','NLU → RESULTADOS · Ruta A · Situación A-1 · Jelou','nlu');}},
+  {fn:function(){addUsr('mi cédula es 0912345678, examen del 10 de mayo');}},
+  {fn:function(){
+    addBot('Gracias por la información, estamos revisando el estado de sus resultados.<br><br>📋 Para consultar directamente puede ingresar en:<br><strong style="color:#075E54">🌐 interlab.com.ec/resultados</strong><br>con su número de orden y la clave que viene en su comprobante de pago.<br><br>¿Le gustaría también crear su historial clínico digital para acceder a todos sus exámenes en un solo lugar?','NLU → RESULTADOS · Situación A-2 · link web · Jelou','api');
+    addAsesor([
+      ['Flujo','F2 — Estado de resultados'],
+      ['Ciudad','Guayaquil'],
+      ['Tipo','Cliente particular'],
+      ['Cédula','0912345678'],
+      ['Fecha examen','10 de mayo de 2026'],
+      ['Acción','Verificar estado · sugerir historial clínico (F8)'],
+    ]);
+    setHint('✅ F2 — Link web entregado. Asesor recibe contexto. En fase inicial: NO se entrega PDF directo.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F3: DOMICILIO
+{id:'F3',lbl:'F3 · Domicilio',ctx:'F3 · GYE · Domicilio · cobertura confirmada',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F3 — Servicio a Domicilio · Recopila 7 datos → escala asesor');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('hacen domicilio?');}},
+  {fn:function(){addBot('Claro, contamos con servicio de toma de muestra a domicilio. ¿Para verificar la cobertura, podría indicarme en qué ciudad lo requiere y su dirección o ubicación GPS?','NLU → DOMICILIO · Situación 1 · ciudad + dirección · Jelou','nlu');}},
+  {fn:function(){addUsr('Guayaquil, Urdesa Norte, Av. Las Monjas y Calle 4ta');}},
+  {fn:function(){addBot('Su sector tiene cobertura para el servicio a domicilio. ¿Qué exámenes necesita realizarse el paciente?','NLU → DOMICILIO · Situación 2A · cobertura confirmada · Jelou','nlu');}},
+  {fn:function(){addUsr('glucosa y hemograma');}},
+  {fn:function(){addBot('¿Para qué fecha necesita la atención?','NLU → DOMICILIO · recopilando datos · Jelou','nlu');}},
+  {fn:function(){addUsr('mañana en la mañana');}},
+  {fn:function(){addBot('¿El paciente cuenta con seguro médico privado?','NLU → DOMICILIO · tipo de cliente · Jelou','nlu');}},
+  {fn:function(){addUsr('no, es particular');}},
+  {fn:function(){addBot('Necesito el nombre completo del <strong>paciente</strong> que será atendido.','NLU → DOMICILIO · nombre del paciente · Jelou','nlu');}},
+  {fn:function(){addUsr('María Elena Paredes Vera');}},
+  {fn:function(){addBot('¿Cuál es el número de celular de contacto?','NLU → DOMICILIO · celular de contacto · Jelou','nlu');}},
+  {fn:function(){addUsr('0991234567');}},
+  {fn:function(){
+    addBot('Perfecto, tengo toda la información. Voy a transferirle con uno de nuestros asesores para confirmar la disponibilidad y coordinar la visita.','NLU → DOMICILIO · Situación 3 GYE · escalando asesor · Jelou','api');
+    addAsesor([
+      ['Flujo','F3 — Servicio a domicilio'],
+      ['Ciudad','Guayaquil'],
+      ['Dirección','Urdesa Norte · Av. Las Monjas y Calle 4ta'],
+      ['Fecha','Mañana en la mañana'],
+      ['Exámenes','Glucosa en ayunas · Hemograma completo'],
+      ['Tipo','Particular sin seguro'],
+      ['Paciente','María Elena Paredes Vera'],
+      ['Celular','0991234567'],
+      ['Costo domicilio','[PENDIENTE Interlab: confirmar valor fijo]'],
+    ]);
+    setHint('✅ F3 — 7 datos recopilados. Asesor recibe todo. Usuario no repite nada.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F4: TIEMPOS Y PREPARACIÓN (automatizado)
+{id:'F4',lbl:'F4 · Tiempos ⚡',ctx:'F4 · AUTOMATIZADO · +95% · Sin asesor',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F4 — Tiempos de Entrega y Tipos de Muestra · Automatización +95% · Sin asesor');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('cuánto demoran los resultados del hemograma?');}},
+  {fn:function(){addBot('Para el <strong>Hemograma completo</strong> en Guayaquil:<br><br>🧪 <strong>Muestra:</strong> Sangre venosa<br>📋 <strong>Preparación:</strong> Ayuno de 4 horas mínimo — puede tomar agua<br>⏱ <strong>Tiempo de entrega:</strong> Aproximadamente 4 horas hábiles<br><br>¿Hay algo más en lo que pueda ayudarle?','F4 · AUTOMATIZADO · NLU → 3 datos en 1 respuesta · sin asesor · Jelou','api');}},
+  {fn:function(){addUsr('y el perfil lipídico?');}},
+  {fn:function(){
+    addBot('Para el <strong>Perfil lipídico completo</strong>:<br><br>🧪 <strong>Muestra:</strong> Sangre venosa<br>📋 <strong>Preparación:</strong> Ayuno de 12 horas — puede tomar agua<br>⏱ <strong>Tiempo de entrega:</strong> Aproximadamente 6 horas hábiles<br><br>¿Hay algo más en lo que pueda ayudarle?','F4 · AUTOMATIZADO · contexto acumulado · sin repetir ciudad · Jelou','api');
+    setHint('✅ F4 automatizado — responde 3 datos en 1 mensaje. Contexto acumulado activo.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F6: QUEJAS Y RECLAMOS
+{id:'F6',lbl:'F6 · Quejas',ctx:'F6 · Queja · Ticket rastreable',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F6 — Quejas y Reclamos · Genera ticket rastreable · escala a Q&R especializado');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('estoy muy molesto, tardaron demasiado en mis resultados');}},
+  {fn:function(){addBot('Lamento mucho que haya tenido esta experiencia. En Interlab nos tomamos muy en serio cada caso. Voy a registrar su situación ahora mismo.<br><br>Para gestionar correctamente su caso, ¿en qué ciudad se realizó los exámenes?','NLU → QUEJAS · Situación 1 · empatía · inicio recopilación · Jelou','nlu');}},
+  {fn:function(){addUsr('en Guayaquil');}},
+  {fn:function(){addBot('¿Podría indicarme el número de cédula del paciente y la fecha en que se realizó los exámenes?','NLU → QUEJAS · datos del ticket · Jelou','nlu');}},
+  {fn:function(){addUsr('cédula 0987654321, exámenes del 8 de mayo');}},
+  {fn:function(){addBot('¿Tiene el número de orden o código del examen relacionado?','NLU → QUEJAS · completando datos ticket · Jelou','nlu');}},
+  {fn:function(){addUsr('sí, es el 2026-38471');}},
+  {fn:function(){
+    var ticket='QR-2026-'+Math.floor(10000+Math.random()*89999);
+    addBot('Su caso ha sido registrado con el número de ticket <strong>'+ticket+'</strong>.<br><br>Nuestro equipo especializado de Quejas y Reclamos lo contactará pronto para dar seguimiento y solución a su situación.<br><br>Si es urgente puede llamarnos al <strong>📞 04-2594010</strong>, disponible las 24 horas.','NLU → QUEJAS · ticket generado · escalando Q&R especializado · Jelou','api');
+    addAsesor([
+      ['Flujo','F6 — Quejas y Reclamos'],
+      ['Ticket',''+ticket],
+      ['Ciudad','Guayaquil'],
+      ['Cédula paciente','0987654321'],
+      ['Fecha examen','8 de mayo de 2026'],
+      ['Orden','2026-38471'],
+      ['Motivo','Demora en entrega de resultados'],
+      ['Acción','Escalar a usuario especializado Q&R'],
+    ]);
+    setHint('✅ F6 — Ticket generado. Escala a Q&R especializado. El asesor recibe todo.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F7: ESCALADO HUMANO
+{id:'F7',lbl:'F7 · Escalado',ctx:'F7 · Escalado · contexto completo al asesor',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F7 — Escalado al Equipo Humano · El usuario nunca repite lo que ya dijo');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('cuánto cuesta una glucosa en Guayaquil');}},
+  {fn:function(){addBot('¿Esta consulta la realiza a título personal o en nombre de una empresa?','NLU → COTIZAR · ciudad: Guayaquil · Jelou','nlu');}},
+  {fn:function(){addUsr('personal');}},
+  {fn:function(){addBot('¿Cuenta con algún seguro médico privado?','NLU → COTIZAR · Rama A · Jelou','nlu');}},
+  {fn:function(){addUsr('quiero hablar con una persona');}},
+  {fn:function(){
+    addBot('Por supuesto. Voy a conectarle ahora mismo con uno de nuestros asesores.<br><br>⏱ El tiempo estimado de espera es de aproximadamente <strong>10 minutos</strong>.','NLU → F7 · ESCALADO EXPLÍCITO · interrupción inmediata del flujo · Jelou','hum');
+    addAsesor([
+      ['Flujo interrumpido','F1 — Cotización'],
+      ['Ciudad','Guayaquil'],
+      ['Tipo','Particular'],
+      ['Examen mencionado','Glucosa en ayunas'],
+      ['Seguro','No proporcionado — escalado antes de responder'],
+      ['Motivo escalado','Solicitud explícita de asesor humano'],
+      ['Nota','El agente interrumpió el flujo inmediatamente al recibir la solicitud'],
+    ]);
+    setHint('✅ F7 — Escalado inmediato. Contexto completo al asesor. Usuario no repite nada.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F8: HISTORIAL CLÍNICO
+{id:'F8',lbl:'F8 · Historial',ctx:'F8 · GYE · Historial clínico digital',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F8 — Historial Clínico · Solo GYE / Quito / Cuenca · Solo clientes particulares');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('quiero crear mi historial clínico');}},
+  {fn:function(){addBot('¡Qué buena iniciativa! El historial clínico digital de Interlab le permite acceder a todos sus exámenes en un solo lugar.<br><br>¿En qué ciudad se atiende con nosotros?','NLU → HISTORIAL · Situación 0 · verificando ciudad · Jelou','nlu');}},
+  {fn:function(){addUsr('Guayaquil');}},
+  {fn:function(){addBot('Para verificar si ya tiene un historial clínico creado, necesito el número de cédula del paciente.','NLU → HISTORIAL · Situación 1 · cédula como identificador único · Jelou','nlu');}},
+  {fn:function(){addUsr('0923456789');}},
+  {fn:function(){
+    addBot('Encontré su información en nuestro sistema. Vamos a crear su historial clínico.<br><br>¿Nos puede ayudar indicando la dirección de correo electrónico que tiene registrada con nosotros?','NLU → HISTORIAL · Situación 2b · cédula en LIS · sin historial previo · Jelou','nlu');
+  }},
+  {fn:function(){addUsr('maria.paredes@gmail.com');}},
+  {fn:function(){
+    addBot('Perfecto. Su solicitud está siendo procesada por nuestro equipo.<br><br>En breve recibirá un correo en <strong>maria.paredes@gmail.com</strong> con las instrucciones para activar su historial clínico digital.','NLU → HISTORIAL · Situación 2b · escalando asesor · Jelou','api');
+    addAsesor([
+      ['Flujo','F8 — Historial Clínico'],
+      ['Ciudad','Guayaquil'],
+      ['Cédula','0923456789'],
+      ['Estado','Cédula en LIS · Sin historial previo'],
+      ['Correo registrado','maria.paredes@gmail.com'],
+      ['Acción','Crear historial · enviar acceso por correo'],
+    ]);
+    setHint('✅ F8 — Historial clínico. Solo GYE/Quito/Cuenca. Verificación por cédula, no por correo.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F10: HORARIOS (automatizado)
+{id:'F10',lbl:'F10 · Horarios ⚡',ctx:'F10 · AUTOMATIZADO · +99% · Sin asesor',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F10 — Horarios y Puntos de Atención · Automatización +99% · Sin asesor');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('a qué hora abren?');}},
+  {fn:function(){addBot('¿Para qué ciudad necesita la información?<br><br>Guayaquil │ Quito │ Cuenca │ Portoviejo │ Manta │ Machala │ Milagro │ Quevedo','F10 · AUTOMATIZADO · esperando ciudad · Jelou','api');}},
+  {fn:function(){addUsr('Guayaquil');}},
+  {fn:function(){
+    addBot('En <strong>Guayaquil</strong> contamos con varias sedes:<br><br>'
+      +'📍 <strong>Matriz (24/7)</strong><br>Emma E. Ortiz Bermeo y Justino Cornejo, Mz. 14<br>⏰ Abierto las 24 horas, 365 días<br><br>'
+      +'📍 <strong>Interhospital (24/7)</strong><br>Km. 6.5 Vía a la Costa<br>⏰ Abierto las 24 horas, 365 días<br><br>'
+      +'📍 <strong>Urdesa</strong><br>Av. Fco. de Orellana y Laureles<br>⏰ L-V 7:00-19:00 · S 7:00-14:00<br><br>'
+      +'📍 <strong>Parques Japonés · Via a la Costa · +sedes</strong><br>📞 04-2594010<br><br>'
+      +'¿Desea la ubicación de alguna sede específica?','F10 · AUTOMATIZADO · Guayaquil · sedes y horarios · Jelou','api');
+    setHint('✅ F10 automatizado — +99%. En producción: pin de WhatsApp con ubicación exacta.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F14: PREGUNTAS FRECUENTES (automatizado)
+{id:'F14',lbl:'F14 · FAQs ⚡',ctx:'F14 · AUTOMATIZADO · Sin asesor · Sin APIs',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F14 — Preguntas Frecuentes · Automatizado · Sin APIs adicionales');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('están acreditados? son confiables sus resultados?');}},
+  {fn:function(){addBot('Interlab cuenta con acreditación <strong>SAE ISO 15189</strong>, la norma internacional más exigente para laboratorios clínicos, y certificación <strong>ISO 9001</strong> de calidad de procesos.<br><br>Somos el laboratorio clínico líder en Ecuador con más de <strong>[PENDIENTE Interlab: confirmar años]</strong> de trayectoria.<br><br>¿Hay algo más en lo que pueda ayudarle?','F14 · AUTOMATIZADO · acreditaciones · base de conocimiento · Jelou','api');}},
+  {fn:function(){addUsr('mis resultados son confidenciales?');}},
+  {fn:function(){
+    addBot('Sus resultados son completamente confidenciales. Solo usted tiene acceso a ellos.<br><br>Tiene varias formas de acceder:<br><br>🌐 <strong>Página web</strong> con número de orden y clave:<br><span style="color:#075E54">interlab.com.ec/resultados</span><br><br>📋 <strong>Historial clínico</strong> si ya tiene cuenta:<br><span style="color:#075E54">interlab.com.ec/historial</span><br><br>🏥 <strong>Personalmente</strong> en cualquier sede con su cédula.<br><br>¿Hay algo más en lo que pueda ayudarle?','F14 · AUTOMATIZADO · confidencialidad · base de conocimiento · Jelou','api');
+    setHint('✅ F14 automatizado — responde desde base de conocimiento. Sin APIs. Si no tiene respuesta: escala.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// F15: AGREGAR PRUEBAS A ORDEN
+{id:'F15',lbl:'F15 · Agregar pruebas',ctx:'F15 · GYE · Agregar pruebas · verifica muestra',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('F15 — Agregar Pruebas a Orden Existente · Cotiza y verifica muestra disponible');}},
+  {fn:function(){addBot(MSG_PDP,'Mensaje PDP obligatorio · Normativa ecuatoriana','nlu');}},
+  {fn:function(){addUsr('quiero agregar un examen a mi orden');}},
+  {fn:function(){addBot('Claro, podemos agregar exámenes a su orden siempre y cuando contemos con la muestra indicada para procesarlos.<br><br>¿Para qué ciudad necesita información sobre esta orden?','NLU → F15 · Situación 0A · verificando ciudad · Jelou','nlu');}},
+  {fn:function(){addUsr('Guayaquil');}},
+  {fn:function(){addBot('¿Es una consulta personal o en nombre de un laboratorio o convenio?','NLU → F15 · tipo de cliente · Jelou','nlu');}},
+  {fn:function(){addUsr('personal');}},
+  {fn:function(){addBot('Necesito el número de su orden o número de cédula del paciente, y ¿cuáles son los exámenes que desea agregar?','NLU → F15 · Situación 1 · particular · Jelou','nlu');}},
+  {fn:function(){addUsr('orden 2026-48123, quiero agregar TSH y colesterol');}},
+  {fn:function(){
+    addBot('Los exámenes adicionales a su orden son:<br><br>• TSH — $12.00<br>• Colesterol total — $8.00<br><br><strong>Total adicional: $20.00</strong><br><br>He enviado su solicitud a un asesor para que verifique la disponibilidad de la muestra y le confirme para que realice el pago. Tan pronto como verifiquen la información, le contactarán por este mismo canal.','NLU → F15 · Situación 2A GYE · cotización adicional · escalando asesor · Jelou','api');
+    addAsesor([
+      ['Flujo','F15 — Agregar pruebas a orden'],
+      ['Ciudad','Guayaquil'],
+      ['Tipo','Particular'],
+      ['Orden existente','2026-48123'],
+      ['Exámenes a agregar','TSH · Colesterol total'],
+      ['Total adicional','$20.00'],
+      ['Acción','Verificar disponibilidad de muestra · confirmar al paciente'],
+    ]);
+    setHint('✅ F15 — Cotiza adicional + verifica muestra. Asesor recibe contexto completo.');
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+// CIERRE
+{id:'cierre',lbl:'Cierre · Reglas',ctx:'Reglas globales · Cierre institucional',steps:[
+  {fn:function(){addDp('Hoy · Demo Kickoff · WDB/593IA para INTERLAB S.A.');addSys('Reglas globales del agente · Sección 4 del documento');}},
+  {fn:function(){
+    addBot('Marco de comportamiento del agente — aplica en todos los flujos sin excepción:'
+      +'<br><br>› <strong>Una pregunta a la vez</strong> — nunca dos en un mismo mensaje'
+      +'<br>› <strong>Sin repetición</strong> — no pide datos ya proporcionados en la sesión'
+      +'<br>› <strong>Sin menús numerados</strong> — opciones en prosa natural'
+      +'<br>› <strong>Confirmación natural</strong> — reconoce "sí", "listo", "dale", "claro"'
+      +'<br>› <strong>Salida en cualquier momento</strong> — "asesor", "humano" o "ayuda"'
+      +'<br><br>InterNOVA <strong>NUNCA</strong> hace esto:'
+      +'<br>✕ Interpreta resultados de laboratorio'
+      +'<br>✕ Diagnostica a partir de síntomas'
+      +'<br>✕ Inventa precios cuando una API falla'
+      +'<br>✕ Confirma citas que no existen en el sistema'
+      +'<br>✕ Entrega resultados sin autenticación completa'
+      +'<br>✕ Promete cobertura de domicilio sin validar zona','Sección 4 · Reglas globales · Documento Flujos InterNOVA · INTERLAB S.A.','nlu');
+  }},
+  {fn:function(){addUsr('gracias, eso era todo');}},
+  {fn:function(){
+    addBot(MSG_CIERRE,'Cierre institucional obligatorio · 8 ciudades · Sección 4.4 del documento · Jelou','api');
+    setHint('✅ Demo completo — 15 flujos, reglas globales, PDP, cierre institucional. Listo para kickoff.');
+    document.getElementById('nxtbtn').textContent='✅ Demo completo';
+    document.getElementById('nxtbtn').disabled=true;
+  }},
+]},
+
+];
+
+// ── RUNNER ───────────────────────────────────────────────────
+function runScene(idx){
+  currentScene=idx; stepIdx=0;
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('on',i===idx);});
+  var c=document.getElementById('chat'); c.innerHTML='';
+  setCtx(SCENES[idx].ctx);
+  setHint('▶ Presiona Siguiente paso para avanzar');
+  document.getElementById('nxtbtn').disabled=false;
+  document.getElementById('nxtbtn').textContent='▶ Siguiente paso';
+}
+
+function nextStep(){
+  var scene=SCENES[currentScene];
+  if(stepIdx>=scene.steps.length){
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+    return;
+  }
+  scene.steps[stepIdx].fn();
+  stepIdx++;
+  scrollDn();
+  if(stepIdx>=scene.steps.length&&!document.getElementById('nxtbtn').disabled){
+    document.getElementById('nxtbtn').textContent='✅ Completado';
+    document.getElementById('nxtbtn').disabled=true;
+    setHint('Escenario completado. Selecciona otro flujo en la barra superior.');
+  }
+}
+
+function startApp(){
+  document.getElementById('intro').className='hide';
+  setTimeout(function(){document.getElementById('intro').style.display='none';},600);
+  document.getElementById('main').className='show';
+  fixH();
+  // Build tabs
+  var tb=document.getElementById('tabbar');
+  SCENES.forEach(function(s,i){
+    var t=document.createElement('div'); t.className='tab'+(i===0?' on':'');
+    t.textContent=s.lbl;
+    t.onclick=function(){runScene(i);};
+    tb.appendChild(t);
+  });
+  runScene(0);
+}
+</script>
+</body>
+</html>
